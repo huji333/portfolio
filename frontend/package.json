@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "next": "^16.4.4",
+    "next": "^16.5.1",
     "postcss": "^8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -29,8 +29,8 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.1.2",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
-    "happy-dom": "^21.0.1",
+    "eslint-config-next": "16.5.1",
+    "happy-dom": "^21.0.4",
     "typescript": "^6",
     "vite": "^8.3.7",
     "vitest": "^5.1.0"
