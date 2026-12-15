@@ -9,6 +9,10 @@ updates:
       # json 3 で rspec が全滅するため Gemfile で "< 3" に固定中。解消するまで major を止める (#419)
       - dependency-name: "json"
         update-types: ["version-update:semver-major"]
+    groups:
+      # minor/patch は ecosystem ごとに1PRへまとめる（以下の各ブロックも同じ）。個別PRだと溜まって lockfile が衝突し合う
+      minor-and-patch:
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "npm"
     directory: "/frontend"
@@ -27,18 +31,26 @@ updates:
           - "react-dom"
           - "@types/react"
           - "@types/react-dom"
+      minor-and-patch:
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "npm"
     directory: "/e2e"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
 
   # Dockerfile の FROM（ruby-slim / node-slim）の更新
   - package-ecosystem: "docker"
@@ -55,3 +67,7 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    ignore:
+      # 既存の data volume は major 間で互換がなく、上げるとコンテナが起動しない。pg_upgrade を伴う手作業で上げる (#484)
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
